@@ -4,6 +4,7 @@ import json
 
 root = Path(__file__).resolve().parents[1]
 data = json.loads((root / "daypond/content.json").read_text())
+app_store_url = "https://apps.apple.com/us/app/daypond/id6822743597"
 
 def url(lang,page=''):
     return '/daypond/'+('' if lang=='en' else lang.lower()+'/')+(page+'/' if page else '')
@@ -17,7 +18,7 @@ for lang,d in data.items():
     if page=='':
       headline=e(d['headline']).replace('\n','<br>')
       sections=''.join(f'<section class="feature"><span class="number">0{i+1}</span><div><p class="tab-name">{e(tab)}</p><h3>{e(h)}</h3><p>{e(body)}</p></div></section>' for i,(tab,h,body) in enumerate(d['features']))
-      main=f'''<section class="hero"><div class="hero-copy"><h1>{headline}</h1><p class="intro">{e(d['intro'])}</p><p class="availability">{e(d['soon'])}</p><p class="device">{e(d['device'])}</p><a class="button" href="#experience">{e(d['explore'])} <span aria-hidden="true">↓</span></a></div><figure><img src="/daypond/assets/app-icon.png" alt="Daypond" width="1024" height="1024"><figcaption>{e(d['caption'])}</figcaption></figure></section><section id="experience" class="experience"><h2>{e(d['flowtitle'])}</h2><p class="section-intro">{e(d['flowintro'])}</p><div class="features">{sections}</div></section><section class="closing"><h2>{e(d['closing'])}</h2><p>{e(d['closebody'])}</p><a href="{url(lang,'support')}">{e(d['helplink'])} <span aria-hidden="true">↗</span></a></section>'''
+      main=f'''<section class="hero"><div class="hero-copy"><h1>{headline}</h1><p class="intro">{e(d['intro'])}</p><p class="availability"><a href="{e(app_store_url)}">{e(d['appStoreLabel'])}</a></p><p class="device">{e(d['device'])}</p><a class="button" href="#experience">{e(d['explore'])} <span aria-hidden="true">↓</span></a></div><figure><img src="/daypond/assets/app-icon.png" alt="Daypond" width="1024" height="1024"><figcaption>{e(d['caption'])}</figcaption></figure></section><section id="experience" class="experience"><h2>{e(d['flowtitle'])}</h2><p class="section-intro">{e(d['flowintro'])}</p><div class="features">{sections}</div></section><section class="closing"><h2>{e(d['closing'])}</h2><p>{e(d['closebody'])}</p><a href="{url(lang,'support')}">{e(d['helplink'])} <span aria-hidden="true">↗</span></a></section>'''
     elif page=='support':
       faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in d['faq'])
       main=f'''<article class="document"><h1>{e(d['supporttitle'])}</h1><p class="intro">{e(desc)}</p><section class="contact"><h2>{e(d['contact'])}</h2><p>{e(d['contactbody'])}</p><a class="button" href="mailto:saberzou@gmail.com?subject=Daypond%20Support">saberzou@gmail.com <span aria-hidden="true">↗</span></a></section><div class="faq">{faq}</div></article>'''

@@ -25,7 +25,7 @@ const MODEL_FACE = {
   pet: 'lcd', digicam: 'gloss', pager: 'mono', learner: 'amber', widehandheld: 'tft', tv: 'tube',
   arcade: 'phos', typewriter: 'paper', scope: 'phos', ereader: 'mono', musicplayer: 'tft',
   calculator: 'lcd', clockradio: 'amber', dualscreen: 'lcd', watch: 'mono', camcorder: 'gloss',
-  bloomcam: 'paper', tablet: 'paper', foldphone: 'tft'
+  bloomcam: 'paper', sketchpad: 'paper', miniarcade: 'tube'
 };
 const MODEL_ORDER = Object.keys(MODEL_FACE);
 

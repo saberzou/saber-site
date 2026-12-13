@@ -1,8 +1,8 @@
 /* Which device each project lives on, in the 3D room and the flat view
    alike. A project missing here still gets a steady device of its own. */
 window.PROJECT_DEVICE = {
-  'Capop': 'tablet',
-  'Duckling Drive': 'foldphone',
+  'Capop': 'sketchpad',
+  'Duck Duck Drive': 'miniarcade',
   'Movy': 'phone',
   'BingBang': 'pet',
   'Bloomprint': 'bloomcam',
@@ -47,7 +47,7 @@ window.DEVICE_REAL_CM = {
   watch: 4, pet: 5, pager: 6, flip: 10, digicam: 10, pda: 12, candy: 12, musicplayer: 12,
   dualscreen: 14, widehandheld: 14, cdplayer: 14, rangefinder: 14, bloomcam: 16,
   handheld: 15, phone: 15, calculator: 15, camera: 15, printer: 15, gingerbread: 15, crystalball: 15, foldphone: 15,
-  ereader: 17, camcorder: 20, radio: 20, headset: 20, clockradio: 25, console: 27, tablet: 28,
+  ereader: 17, camcorder: 20, radio: 20, headset: 20, clockradio: 25, console: 27, tablet: 28, sketchpad: 32, miniarcade: 37,
   learner: 30, present: 30, robotdog: 30, teddy: 30, snowman: 26, laptop: 33, macintosh: 35, scope: 35,
   crt: 40, imac: 40, lamp: 40, vinyl: 42, typewriter: 45, cassette: 45, term: 50, tv: 50, arcade: 170
 };

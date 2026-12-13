@@ -21,3 +21,15 @@ Compared with the original room, the Polaroid remains central with the same grid
 Reproduce with `node scripts/sync-projects.mjs --check`, `node --check` on changed scripts, `git diff --check` and a local HTTP server. Inspect / and /field.html at 1280×720 and 390×844, open Projects, tab to Capop and Duckling Drive, then follow both links. Check the static list at 320×640 with JavaScript disabled. Abort the first tablet.glb request to verify retry, then both attempts to verify fallback.
 
 Local evidence folder 2026-12-13-saber-site-01a26fee on External contains before-room.png, final-1280-room.png, final-390-room-list.png, final-390-keyboard.png, final-noscript.png, night.png and fallback.png. Phone sizes were emulated. Pending review and separate authorization for public push and deployment.
+
+## Follow-up • Retro devices for Capop and Duckling Drive
+
+New request after 2e76c23. Studio claim e17b616. Keep both project links, positions, seasonal models and artwork. Change only the two project devices in the room and flat field. Check the silhouettes, labels, controls, popovers and destinations at desktop and phone sizes.
+
+Pass 0. Created a red twin-dial sketch toy and a yellow tabletop racing cabinet. Desktop and emulated phone navigation passed. The flat screen obscured the joystick ball. Refinement 1 of 3 raises the screen and uses a wide display to keep the duck beside the title and the stick clear of the image.
+
+Refinement 1 passed. The stick now clears the lower bezel, the icon appears beside the title and both live screens fit. A fresh fetch revealed that main 4e1a006 renamed the game to Duck Duck Drive at the existing URL during this task. Refinement 2 of 3 matches the cabinet and catalog to the current game title. Leave game files and the URL intact. Recheck the longer label in the room, flat field and preview.
+
+Accepted locally after 2/3 refinements. The new title fits in two lines beside the duck. Both icons loaded with zero measured overflow in flat view. Hover and touch previews, navigation to /duckling-drive/ from the room and /capop/ from the field passed in Chrome at 1280×720 and 390×844 with reduced motion on the emulated phone. No page errors or failing HTTP responses. The local game page at this branch base still says Duckling Drive. Current main 4e1a006 already has Duck Duck Drive. No game changes, public push, merge or deployment.
+
+Rebuild with `node assets/3d/scripts/build_more.mjs sketchpad miniarcade`. Use assets/3d/scripts/render-flat.html over local HTTP to obtain the matching PNGs and projected screen bounds, then encode with cwebp -lossless. Only the obsolete flat renders were removed. Tablet and folding phone GLBs are still seasonal gifts. The 29 entries passed `node scripts/sync-projects.mjs --check`, and changed scripts passed node --check. Repeat on /?holiday=christmas and /field.html at the sizes above. In /Volumes/External/2026-12-13-saber-site-01a26fee/ compare retro-1280-flat.png with retro-r2-1280-flat.png. Final desktop and phone proofs are retro-r2-{1280,390}-{room,flat,capop,duckling-drive}.png.

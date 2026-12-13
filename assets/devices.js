@@ -6,30 +6,30 @@
   'use strict';
   var DEVICES = [
   {
-    "id": "tablet",
+    "id": "sketchpad",
     "face": "paper",
-    "width": 43.88,
+    "width": 55.12,
     "screen": {
-      "x": 20.3,
-      "y": 18.5,
-      "w": 164.2,
-      "h": 115.3,
-      "r": 6.9
+      "x": 39.4,
+      "y": 34.7,
+      "w": 215.2,
+      "h": 111.8,
+      "r": 6.1
     },
-    "svg": "<svg viewBox=\"0 0 234 173\" aria-hidden=\"true\"><image href=\"assets/flat/tablet.webp\" width=\"234\" height=\"173\"/></svg>"
+    "svg": "<svg viewBox=\"0 0 294 224\" aria-hidden=\"true\"><image href=\"assets/flat/sketchpad.webp\" width=\"294\" height=\"224\"/></svg>"
   },
   {
-    "id": "foldphone",
-    "face": "tft",
-    "width": 26.25,
+    "id": "miniarcade",
+    "face": "tube",
+    "width": 44.25,
     "screen": {
-      "x": 14.7,
-      "y": 16.8,
-      "w": 110.7,
-      "h": 134.7,
-      "r": 6.6
+      "x": 35.9,
+      "y": 102.1,
+      "w": 164.2,
+      "h": 82.6,
+      "r": 4.5
     },
-    "svg": "<svg viewBox=\"0 0 140 179\" aria-hidden=\"true\"><image href=\"assets/flat/foldphone.webp\" width=\"140\" height=\"179\"/></svg>"
+    "svg": "<svg viewBox=\"0 0 236 338\" aria-hidden=\"true\"><image href=\"assets/flat/miniarcade.webp\" width=\"236\" height=\"338\"/></svg>"
   },
   {
     "id": "bloomcam",

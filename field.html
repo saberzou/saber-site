@@ -18,17 +18,19 @@
 <link rel="apple-touch-icon" href="images/icons/me.png">
 <link rel="stylesheet" href="assets/archer-chat.css?v=19">
 <link rel="stylesheet" href="assets/home.css?v=28">
-<link rel="stylesheet" href="assets/canvas.css?v=20">
-<link rel="stylesheet" href="assets/fade.css">
+<link rel="stylesheet" href="assets/canvas.css?v=21">
+<link rel="stylesheet" href="assets/projects.css?v=1">
+<link rel="stylesheet" href="assets/fade.css?v=19">
 <script src="vendor/gsap.min.js"></script>
+<noscript><style>.hud, .index button, .drag-hint, .skip, #archer-chat-open, #view { display: none; } .index a { grid-template-columns: 0 1fr auto; column-gap: 4px; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#catalog">Skip to the list</a>
 <div class="view" id="view" tabindex="0" role="region" aria-label="A field of things I've made. Drag to look around, or use the arrow keys."></div>
 
 <div class="hud">
-  <a class="hud-link" href="./" data-fade>3D room</a>
-  <button id="index-open" type="button" aria-expanded="false" aria-controls="index">List</button>
+  <button id="index-open" type="button" aria-haspopup="dialog" aria-controls="index" aria-expanded="false">Projects</button>
+  <a href="./" data-fade>3D room</a>
 </div>
 <p class="drag-hint" id="drag-hint">Drag to look around</p>
 <div class="archer-source" id="archer" aria-hidden="true">
@@ -48,49 +50,53 @@
 </div>
 <button id="archer-chat-open" type="button" class="sr">Chat with Archer</button>
 
-<div class="index" id="index" hidden>
+<dialog open class="index" id="index" aria-labelledby="index-title">
   <div class="index-head">
-    <h2>Everything</h2>
-    <button id="index-close" type="button">Close</button>
+    <h2 id="index-title">Projects</h2>
+    <button id="index-close" type="button" autofocus>Close</button>
   </div>
+  <!-- Synced from index.html by scripts/sync-projects.mjs -->
   <ul id="catalog">
-    <li><a data-item data-icon="images/icons/sm/movy.webp" data-desc="Daily wallpapers, curated collections, and a Studio for creating your own." href="https://apps.apple.com/app/id1093345142" target="_blank" rel="noopener noreferrer"><img src="images/icons/ios/movy.jpg" alt=""><strong>Movy</strong><span>Daily wallpapers, curated collections, and a Studio for creating your own.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/bingbang.webp" data-desc="Encouraging cards, doodles, and simple plans." href="https://apps.apple.com/app/id6797013343" target="_blank" rel="noopener noreferrer"><img src="images/icons/ios/bingbang.jpg" alt=""><strong>BingBang</strong><span>Encouraging cards, doodles, and simple plans.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/bloomprint.webp" data-desc="Flowers and little moments, turned into illustrated prints." href="/bloomprint/"><img src="images/icons/sm/bloomprint.webp" alt=""><strong>Bloomprint</strong><span>Flowers and little moments, turned into illustrated prints.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/sequence.webp" data-desc="Photographs, turned into zines and photo books." href="https://apps.apple.com/app/id6789496773" target="_blank" rel="noopener noreferrer"><img src="images/icons/ios/sequence.jpg" alt=""><strong>Sequence</strong><span>Photographs, turned into zines and photo books.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/tackie.webp" data-desc="Visual sticky notes, folders, and home-screen widgets." href="https://apps.apple.com/app/id6806084464" target="_blank" rel="noopener noreferrer"><img src="images/icons/ios/tackie.jpg" alt=""><strong>Tackie</strong><span>Visual sticky notes, folders, and home-screen widgets.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/bubbly.webp" data-desc="Words, turned into playful quote cards." href="https://apps.apple.com/app/id6792437107" target="_blank" rel="noopener noreferrer"><img src="images/icons/ios/bubbly.jpg" alt=""><strong>Bubbly</strong><span>Words, turned into playful quote cards.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/daypond.webp" data-desc="A hand-drawn koi pond for focus, breathing, and winding down." href="/daypond/"><img src="daypond/assets/app-icon.png" alt=""><strong>Daypond</strong><span>A hand-drawn koi pond for focus, breathing, and winding down.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/finwords.webp" data-desc="Learn English with a pet goldfish, at your own pace." href="/finwords/"><img src="finwords/assets/app-icon.png" alt=""><strong>Finwords</strong><span>Learn English with a pet goldfish, at your own pace.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/finder.webp" data-desc="A little desktop I built to hold the work." href="os.html"><img src="images/icons/thiings/finder.png" alt=""><strong>SaberOS</strong><span>A little desktop I built to hold the work.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/wallpaper.webp" data-desc="Pictures for that desktop. Pick one and set it." href="os.html"><img src="images/icons/thiings/wallpaper.png" alt=""><strong>Wallpapers</strong><span>Pictures for that desktop. Pick one and set it.</span></a></li>
-    <li><button data-item data-chat data-icon="images/icons/sm/archer-avatar.webp" data-desc="A little guide who hangs out here." type="button"><img src="images/archer-avatar.jpg" alt=""><strong>Chat with Archer</strong><span>A little guide who hangs out here.</span></button></li>
-    <li><a data-item data-icon="images/icons/sm/bug-explorer.webp" data-desc="A curio cabinet of insects. Drag to roam, tap to inspect." href="https://bug-explorer.vercel.app" target="_blank" rel="noopener noreferrer"><img src="images/icons/thiings/bug-explorer.png" alt=""><strong>Bug Explorer</strong><span>A curio cabinet of insects. Drag to roam, tap to inspect.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/koi-pond.webp" data-desc="Flowing koi that respond to your cursor." href="https://saberzou.github.io/koi-pond/" target="_blank" rel="noopener noreferrer"><img src="images/icons/koi-pond.png" alt=""><strong>Koi Pond</strong><span>Flowing koi that respond to your cursor.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/archer-travel.webp" data-desc="Search flights, plan trips, get smart itineraries." href="https://archer-travel.vercel.app" target="_blank" rel="noopener noreferrer"><img src="images/icons/thiings/archer-travel.png" alt=""><strong>Archer Travel</strong><span>Search flights, plan trips, get smart itineraries.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/cards-of-answers.webp" data-desc="A tarot-inspired decision tool with card animations." href="https://saberzou.github.io/cards-of-answers/" target="_blank" rel="noopener noreferrer"><img src="images/icons/cards-of-answers.png" alt=""><strong>Cards of Answers</strong><span>A tarot-inspired decision tool with card animations.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/axiom-thoughts.webp" data-desc="Philosophical queries and daily reflections." href="https://saberzou.github.io/axiom-thoughts/" target="_blank" rel="noopener noreferrer"><img src="images/icons/axiom-thoughts.png" alt=""><strong>Axiom Thoughts</strong><span>Philosophical queries and daily reflections.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/agent-terrarium.webp" data-desc="AI agents, visualized as digital creatures." href="https://saberzou.github.io/agent-terrarium/" target="_blank" rel="noopener noreferrer"><img src="images/icons/agent-terrarium.png" alt=""><strong>Agent Terrarium</strong><span>AI agents, visualized as digital creatures.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/json-prompts.webp" data-desc="A gallery of AI image prompts on an infinite canvas." href="https://saberzou.github.io/json-prompts/" target="_blank" rel="noopener noreferrer"><img src="images/icons/json-prompts.png" alt=""><strong>JSON Prompts</strong><span>A gallery of AI image prompts on an infinite canvas.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/between-floors.webp" data-desc="Vertical swipe stories for English learners." href="https://saberzou.github.io/between-floors/" target="_blank" rel="noopener noreferrer"><img src="images/icons/between-floors.png" alt=""><strong>Between Floors</strong><span>Vertical swipe stories for English learners.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/atticus.webp" data-desc="A living notebook of mistakes, humanity, and letters." href="https://saberzou.github.io/atticus/" target="_blank" rel="noopener noreferrer"><img src="images/icons/atticus.png" alt=""><strong>Atticus</strong><span>A living notebook of mistakes, humanity, and letters.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/postcards-from-mars.webp" data-desc="A 3D mission log with rover photos and field diaries." href="https://saberzou.github.io/mars_mission/" target="_blank" rel="noopener noreferrer"><img src="images/icons/postcards-from-mars.png" alt=""><strong>Postcards from Mars</strong><span>A 3D mission log with rover photos and field diaries.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/axel.webp" data-desc="A daily visual journal by a claw bot." href="https://saberzou.github.io/axel-art/" target="_blank" rel="noopener noreferrer"><img src="images/icons/axel.png" alt=""><strong>Axel Art</strong><span>A daily visual journal by a claw bot.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/littlebook.webp" data-desc="A daily reading companion, quotes and books." href="https://saberzou.github.io/Littlebook" target="_blank" rel="noopener noreferrer"><img src="images/icons/thiings/littlebook.png" alt=""><strong>Littlebook</strong><span>A daily reading companion, quotes and books.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/movie-oracle.webp" data-desc="Three absurd questions, then a film that fits." href="https://saberzou.github.io/movie-oracle/" target="_blank" rel="noopener noreferrer"><img src="images/icons/movie-oracle.png" alt=""><strong>Movie Oracle</strong><span>Three absurd questions, then a film that fits.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/movy-reel.webp" data-desc="A slow cinema journal, films reimagined as posters." href="https://saberzou.github.io/reel/" target="_blank" rel="noopener noreferrer"><img src="images/icons/movy-reel.png" alt=""><strong>Movy Reel</strong><span>A slow cinema journal, films reimagined as posters.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/artuzzle.webp" data-desc="A relaxing puzzle built from famous artworks." href="https://saberzou.github.io/artuzzle/" target="_blank" rel="noopener noreferrer"><img src="images/icons/artuzzle.png" alt=""><strong>Artuzzle</strong><span>A relaxing puzzle built from famous artworks.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/pixel-dailies.webp" data-desc="Daily pixel-art challenges and a community gallery." href="https://saberzou.github.io/pixel-dailies/" target="_blank" rel="noopener noreferrer"><img src="images/icons/pixel-dailies.png" alt=""><strong>Pixel Dailies</strong><span>Daily pixel-art challenges and a community gallery.</span></a></li>
-    <li><a data-item data-icon="images/icons/sm/camera.webp" data-desc="My photographs, all in one place." href="https://www.saberzou.com" target="_blank" rel="noopener noreferrer"><img src="images/icons/thiings/camera.png" alt=""><strong>Photography</strong><span>My photographs, all in one place.</span></a></li>
+    <li><a data-icon="capop/assets/app-icon.webp" data-kind="iOS app" href="/capop/"><strong>Capop</strong> <span>Put on a record and color a little book with acrylic markers.</span></a></li>
+    <li><a data-icon="images/icons/sm/duckling-drive.svg" data-kind="Web game" href="/duckling-drive/"><strong>Duck Duck Drive</strong> <span>Pull back, aim and roll the ducklings home to Mum.</span></a></li>
+    <li><a data-icon="images/icons/sm/movy.webp" href="https://apps.apple.com/app/id1093345142" target="_blank" rel="noopener noreferrer"><strong>Movy</strong> <span>Daily wallpapers, curated collections, and a Studio for creating your own.</span></a></li>
+    <li><a data-icon="images/icons/sm/bingbang.webp" href="https://apps.apple.com/app/id6797013343" target="_blank" rel="noopener noreferrer"><strong>BingBang</strong> <span>Encouraging cards, doodles, and simple plans.</span></a></li>
+    <li><a data-icon="images/icons/sm/bloomprint.webp" data-kind="iOS app" href="/bloomprint/"><strong>Bloomprint</strong> <span>Flowers and little moments, turned into illustrated prints.</span></a></li>
+    <li><a data-icon="images/icons/sm/sequence.webp" href="https://apps.apple.com/app/id6789496773" target="_blank" rel="noopener noreferrer"><strong>Sequence</strong> <span>Photographs, turned into zines and photo books.</span></a></li>
+    <li><a data-icon="images/icons/sm/tackie.webp" href="https://apps.apple.com/app/id6806084464" target="_blank" rel="noopener noreferrer"><strong>Tackie</strong> <span>Visual sticky notes, folders, and home-screen widgets.</span></a></li>
+    <li><a data-icon="images/icons/sm/bubbly.webp" href="https://apps.apple.com/app/id6792437107" target="_blank" rel="noopener noreferrer"><strong>Bubbly</strong> <span>Words, turned into playful quote cards.</span></a></li>
+    <li><a data-icon="images/icons/sm/daypond.webp" data-kind="iOS app" href="/daypond/"><strong>Daypond</strong> <span>A hand-drawn koi pond for focus, breathing, and winding down.</span></a></li>
+    <li><a data-icon="images/icons/sm/finwords.webp" data-kind="iOS app" href="/finwords/"><strong>Finwords</strong> <span>Learn English with a pet goldfish, at your own pace.</span></a></li>
+    <li><a data-icon="images/icons/sm/finder.webp" href="os.html"><strong>SaberOS</strong> <span>A little desktop I built to hold the work.</span></a></li>
+    <li><a data-icon="images/icons/sm/wallpaper.webp" href="os.html"><strong>Wallpapers</strong> <span>Pictures for that desktop. Pick one and set it.</span></a></li>
+    <li><a data-icon="images/icons/sm/bug-explorer.webp" href="https://bug-explorer.vercel.app" target="_blank" rel="noopener noreferrer"><strong>Bug Explorer</strong> <span>Explore a cabinet of insects, one specimen at a time.</span></a></li>
+    <li><a data-icon="images/icons/sm/koi-pond.webp" href="https://saberzou.github.io/koi-pond/" target="_blank" rel="noopener noreferrer"><strong>Koi Pond</strong> <span>Flowing koi that respond to your cursor.</span></a></li>
+    <li><a data-icon="images/icons/sm/archer-travel.webp" href="https://archer-travel.vercel.app" target="_blank" rel="noopener noreferrer"><strong>Archer Travel</strong> <span>Search flights, plan trips, get smart itineraries.</span></a></li>
+    <li><a data-icon="images/icons/sm/cards-of-answers.webp" href="https://saberzou.github.io/cards-of-answers/" target="_blank" rel="noopener noreferrer"><strong>Cards of Answers</strong> <span>A tarot-inspired decision tool with card animations.</span></a></li>
+    <li><a data-icon="images/icons/sm/axiom-thoughts.webp" href="https://saberzou.github.io/axiom-thoughts/" target="_blank" rel="noopener noreferrer"><strong>Axiom Thoughts</strong> <span>Philosophical queries and daily reflections.</span></a></li>
+    <li><a data-icon="images/icons/sm/agent-terrarium.webp" href="https://saberzou.github.io/agent-terrarium/" target="_blank" rel="noopener noreferrer"><strong>Agent Terrarium</strong> <span>AI agents, visualized as digital creatures.</span></a></li>
+    <li><a data-icon="images/icons/sm/json-prompts.webp" href="https://saberzou.github.io/json-prompts/" target="_blank" rel="noopener noreferrer"><strong>JSON Prompts</strong> <span>A gallery of AI image prompts on an infinite canvas.</span></a></li>
+    <li><a data-icon="images/icons/sm/between-floors.webp" href="https://saberzou.github.io/between-floors/" target="_blank" rel="noopener noreferrer"><strong>Between Floors</strong> <span>Vertical swipe stories for English learners.</span></a></li>
+    <li><a data-icon="images/icons/sm/atticus.webp" href="https://saberzou.github.io/atticus/" target="_blank" rel="noopener noreferrer"><strong>Atticus</strong> <span>A living notebook of mistakes, humanity, and letters.</span></a></li>
+    <li><a data-icon="images/icons/sm/postcards-from-mars.webp" href="https://saberzou.github.io/mars_mission/" target="_blank" rel="noopener noreferrer"><strong>Postcards from Mars</strong> <span>A 3D mission log with rover photos and field diaries.</span></a></li>
+    <li><a data-icon="images/icons/sm/axel.webp" href="https://saberzou.github.io/axel-art/" target="_blank" rel="noopener noreferrer"><strong>Axel Art</strong> <span>A daily visual journal by a claw bot.</span></a></li>
+    <li><a data-icon="images/icons/sm/littlebook.webp" href="https://saberzou.github.io/Littlebook" target="_blank" rel="noopener noreferrer"><strong>Littlebook</strong> <span>A daily reading companion, quotes and books.</span></a></li>
+    <li><a data-icon="images/icons/sm/movie-oracle.webp" href="https://saberzou.github.io/movie-oracle/" target="_blank" rel="noopener noreferrer"><strong>Movie Oracle</strong> <span>Three absurd questions, then a film that fits.</span></a></li>
+    <li><a data-icon="images/icons/sm/movy-reel.webp" href="https://saberzou.github.io/reel/" target="_blank" rel="noopener noreferrer"><strong>Movy Reel</strong> <span>A slow cinema journal, films reimagined as posters.</span></a></li>
+    <li><a data-icon="images/icons/sm/artuzzle.webp" href="https://saberzou.github.io/artuzzle/" target="_blank" rel="noopener noreferrer"><strong>Artuzzle</strong> <span>A relaxing puzzle built from famous artworks.</span></a></li>
+    <li><a data-icon="images/icons/sm/pixel-dailies.webp" href="https://saberzou.github.io/pixel-dailies/" target="_blank" rel="noopener noreferrer"><strong>Pixel Dailies</strong> <span>Daily pixel-art challenges and a community gallery.</span></a></li>
+    <li><a data-icon="images/icons/sm/camera.webp" href="https://www.saberzou.com" target="_blank" rel="noopener noreferrer"><strong>Photography</strong> <span>My photographs, all in one place.</span></a></li>
   </ul>
-</div>
+  <button type="button" data-chat>Chat with Archer</button>
+</dialog>
 
-<script src="assets/project-devices.js?v=28"></script>
-<script src="assets/devices.js?v=27"></script>
-<script src="assets/canvas.js?v=20"></script>
+<script src="assets/projects.js?v=1"></script>
+<script src="assets/project-devices.js?v=30"></script>
+<script src="assets/devices.js?v=29"></script>
+<script src="assets/canvas.js?v=21"></script>
 <script src="assets/archer-chat.js?v=19"></script>
 <script src="assets/archer-motion.js"></script>
 <div class="fade" aria-hidden="true"></div>
-<script src="assets/fade.js"></script>
+<script src="assets/fade.js?v=18"></script>
 </body>
 </html>

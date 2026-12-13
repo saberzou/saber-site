@@ -206,7 +206,10 @@ function deckKeys(mat, { cols, rows, w, dz, gx, gz, x, y, z, h = 0.008 }) {
 
 // ---------------------------------------------------------------- GLB writer
 
+// Optional model names restrict writes to just the requested devices.
+const selected = new Set(process.argv.slice(2));
 function writeGlb(name) {
+  if (selected.size && !selected.has(name)) return;
   const json = {
     asset: { version: '2.0', generator: 'saber-site build_more.mjs' },
     scene: 0,
@@ -1715,6 +1718,85 @@ function buildBloomCam() {
   writeGlb('bloomcam');
 }
 
+function buildSketchpad() {
+  reset();
+  const red = clay('Shell', '#eb3028', 0.36);
+  const seam = clay('Back', '#97201e', 0.44);
+  const ivory = clay('Dial', '#fff2d5', 0.32);
+  const rim = clay('Rim', '#b8a99b', 0.5);
+  const gold = clay('Gold', '#ffbf42', 0.4);
+  const teal = clay('Teal', '#179c9e');
+
+  // A fold-out foot holds the drawing toy at a slight backward tilt.
+  box(seam, [0.24, 0.018, 0.16], [0, 0.009, -0.03], { corner: 0.008 });
+  within({ pos: [0, 0.01, 0.048], rot: [-0.28, 0, 0] }, () => {
+    slab(seam, [0.432, 0.314, 0.036], [0, 0.003, -0.014], { corner: 0.043, bevel: 0.011 });
+    slab(red, [0.44, 0.32, 0.046], [0, 0, 0.014], { corner: 0.045, bevel: 0.014 });
+    box(seam, [0.374, 0.204, 0.008], [0, 0.188, 0.037], { corner: 0.017 });
+    box(rim, [0.365, 0.195, 0.006], [0, 0.188, 0.041], { corner: 0.012 });
+    glass(0.354, 0.184, [0, 0.188, 0.0445]);
+    for (const side of [-1, 1]) {
+      const x = side * 0.158;
+      cyl(seam, 0.039, 0.006, [x, 0.047, 0.039]);
+      cyl(ivory, 0.034, 0.026, [x, 0.047, 0.054], { r2: 0.032 });
+      cyl(rim, 0.024, 0.002, [x, 0.047, 0.067]);
+      cyl(ivory, 0.021, 0.004, [x, 0.047, 0.069]);
+      box(seam, [0.005, 0.012, 0.002], [x, 0.061, 0.071], { corner: 0.002 });
+    }
+    // Three enamel color marks below the drawing surface.
+    [ivory, gold, teal].forEach((mat, i) => {
+      box(mat, [0.024, 0.013, 0.004], [(i - 1) * 0.029, 0.046, 0.038],
+        { corner: 0.003, rot: [0, 0, 0.26] });
+    });
+  });
+  writeGlb('sketchpad');
+}
+
+function buildMiniArcade() {
+  reset();
+  const yellow = clay('Shell', '#ffbe20', 0.4);
+  const ink = clay('Cabinet', '#222436', 0.45);
+  const screen = clay('Bezel', '#0d0e19', 0.35);
+  const cream = clay('Trim', '#fff2cb');
+  const red = clay('Accent', '#ee3627', 0.28);
+  const teal = clay('Button', '#1bafae');
+  const steel = clay('Metal', '#babdc7', 0.35, 0.55);
+
+  // A squat countertop racer, with a projecting control deck and hood.
+  slab(ink, [0.314, 0.024, 0.298], [0, 0, 0.025], { corner: 0.01 });
+  slab(yellow, [0.34, 0.103, 0.32], [0, 0.018, 0.025], { corner: 0.018, bevel: 0.012 });
+  slab(yellow, [0.34, 0.328, 0.196], [0, 0.106, -0.037], { corner: 0.018, bevel: 0.012 });
+  box(ink, [0.303, 0.28, 0.03], [0, 0.252, 0.056], { corner: 0.013 });
+  // Keep the stick below the projected screen in the front view.
+  box(screen, [0.29, 0.162, 0.012], [0, 0.281, 0.074], { corner: 0.018 });
+  glass(0.27, 0.14, [0, 0.281, 0.081]);
+  box(yellow, [0.348, 0.07, 0.237], [0, 0.415, -0.016], { corner: 0.015, bevel: 0.01 });
+  // Two rows of finish-line checks and a pair of racing stripes.
+  box(cream, [0.284, 0.04, 0.005], [0, 0.415, 0.103], { corner: 0.005 });
+  for (let i = 0; i < 14; i++) {
+    box(ink, [0.02, 0.02, 0.002], [(i - 6.5) * 0.02, 0.405 + (i % 2) * 0.02, 0.106], { bevel: 0 });
+  }
+  for (const x of [-0.171, 0.171]) {
+    for (const [y, mat] of [[0.23, cream], [0.264, red]]) {
+      box(mat, [0.003, 0.025, 0.172], [x, y, -0.037], { rot: [0.36, 0, 0] });
+    }
+  }
+  box(ink, [0.307, 0.021, 0.114], [0, 0.12, 0.128], { corner: 0.008 });
+  cyl(screen, 0.034, 0.012, [-0.084, 0.136, 0.138], { axis: 'y' });
+  cyl(steel, 0.009, 0.045, [-0.084, 0.16, 0.138], { axis: 'y', segs: 14 });
+  ball(red, 0.026, [-0.084, 0.187, 0.138]);
+  for (const [x, z, mat] of [[0.049, 0.143, teal], [0.101, 0.126, red]]) {
+    cyl(screen, 0.024, 0.008, [x, 0.134, z], { axis: 'y' });
+    cyl(mat, 0.019, 0.014, [x, 0.143, z], { axis: 'y' });
+  }
+  box(ink, [0.055, 0.048, 0.006], [0, 0.065, 0.186], { corner: 0.005 });
+  box(steel, [0.029, 0.006, 0.003], [0, 0.072, 0.19]);
+  writeGlb('miniarcade');
+}
+
+
+buildSketchpad();
+buildMiniArcade();
 buildBloomCam();
 buildFoldPhone();
 buildHeadset();

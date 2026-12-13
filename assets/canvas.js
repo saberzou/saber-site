@@ -2,6 +2,7 @@
   'use strict';
 
   var CELL = 248;
+  var narrow = window.matchMedia('(max-width: 640px)');
   function measure() {
     var next = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell')) || 248;
     if (next === CELL) return;
@@ -13,14 +14,13 @@
 
   function mod(n, m) { return ((n % m) + m) % m; }
 
-  var nodes = Array.prototype.slice.call(document.querySelectorAll('#catalog [data-item]'));
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('#catalog a'));
   var items = nodes.map(function (el) {
     return {
       name: (el.querySelector('strong') || el).textContent.trim(),
-      desc: el.getAttribute('data-desc') || '',
+      desc: el.querySelector('span').textContent.trim(),
       icon: el.getAttribute('data-icon') || '',
       href: el.getAttribute('href') || '',
-      chat: el.hasAttribute('data-chat'),
       external: el.getAttribute('target') === '_blank'
     };
   });
@@ -45,7 +45,15 @@
     var id = item && window.PROJECT_DEVICE && window.PROJECT_DEVICE[item.name];
     return (id && window.RETRO_BY_ID && window.RETRO_BY_ID[id]) || SPECS[mod(c * 3 + r * 2, SPECS.length)];
   }
-  function itemFor(c, r) { return items[mod(c * 5 + r * 3, items.length)]; }
+  function itemFor(c, r) {
+    // On phones the adjacent columns are outside the viewport. Swap the
+    // first project into the cell below the Polaroid.
+    if (narrow.matches) {
+      if (c === 0 && r === 1) return items[0];
+      if (c === -1 && r === 0) return window.projectAt(items, 0, 1);
+    }
+    return window.projectAt(items, c, r);
+  }
   function roleFor(c, r) {
     if (c === 0 && r === 0) return 'intro';
     if ((c === 1 && r === 0) || mod(c + r * 3, 13) === 0) return 'archer';
@@ -118,15 +126,10 @@
     } else {
       var item = itemFor(c, r);
       var spec = deviceFor(c, r, item);
-      el = document.createElement(item.chat ? 'button' : 'a');
+      el = document.createElement('a');
       el.className = 'cell';
-      if (item.chat) {
-        el.type = 'button';
-        el.setAttribute('data-chat', '');
-      } else {
-        el.href = item.href;
-        if (item.external) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
-      }
+      el.href = item.href;
+      if (item.external) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
       el.setAttribute('aria-label', item.name + '. ' + item.desc);
       el.tabIndex = -1;
       el.innerHTML = shell(spec, workInner(item)) + '<span class="blurb">' + esc(item.desc) + '</span>';
@@ -257,10 +260,13 @@
   var suppress = false;
   view.addEventListener('pointerdown', function (e) {
     if (e.button != null && e.button !== 0) return;
-    if (e.target.closest('.screen.note a, .hud, .index')) return;
+    if (e.target.closest('.screen.note a')) return;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: camX, cy: camY, moved: false, cell: e.target.closest('.cell') };
     view.classList.add('dragging');
-    try { view.setPointerCapture(e.pointerId); } catch (err) {}
+    // Keep the native click on the link. Capturing on the view instead
+    // retargets mouse clicks to the background even when nothing moved.
+    suppress = false;
+    try { (drag.cell || view).setPointerCapture(e.pointerId); } catch (err) {}
   });
   view.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
@@ -291,7 +297,10 @@
     }
   }
   view.addEventListener('pointerup', endDrag);
-  view.addEventListener('pointercancel', endDrag);
+  view.addEventListener('pointercancel', function () {
+    drag = null;
+    view.classList.remove('dragging');
+  });
   view.addEventListener('click', function (e) {
     if (!suppress) return;
     e.preventDefault();
@@ -300,7 +309,6 @@
   }, true);
 
   view.addEventListener('wheel', function (e) {
-    if (e.target.closest('.index')) return;
     e.preventDefault();
     camX += e.deltaX;
     camY += e.deltaY;
@@ -316,27 +324,6 @@
     else return;
     e.preventDefault();
     request();
-  });
-
-  var panel = document.getElementById('index');
-  var toggle = document.getElementById('index-open');
-  function setOpen(on) {
-    panel.hidden = !on;
-    toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (on) {
-      var first = panel.querySelector('a, button');
-      if (first) first.focus();
-    }
-  }
-  toggle.addEventListener('click', function () { setOpen(panel.hidden); });
-  document.getElementById('index-close').addEventListener('click', function () { setOpen(false); toggle.focus(); });
-  document.querySelector('.skip').addEventListener('click', function () { setOpen(true); });
-
-  document.querySelectorAll('#catalog [data-chat]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      var open = document.getElementById('archer-chat-open');
-      if (open) open.click();
-    });
   });
 
   if (reduced) view.classList.add('still');

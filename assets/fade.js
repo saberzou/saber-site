@@ -1,15 +1,12 @@
-/* Links marked data-fade fade the page out before leaving. Browsers that do
-   cross-document view transitions handle the crossfade themselves. */
+// Only the two view switches fade. Project pages navigate normally.
 (function () {
   'use strict';
-  var native = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(::view-transition)') &&
-    'onpagereveal' in window;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var veil = document.querySelector('.fade');
 
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('a[data-fade]');
-    if (!link || native || reduced || !veil) return;
+    if (!link || e.defaultPrevented || reduced.matches || !veil) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     veil.classList.add('on');

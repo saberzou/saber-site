@@ -25,7 +25,7 @@ const MODEL_FACE = {
   pet: 'lcd', digicam: 'gloss', pager: 'mono', learner: 'amber', widehandheld: 'tft', tv: 'tube',
   arcade: 'phos', typewriter: 'paper', scope: 'phos', ereader: 'mono', musicplayer: 'tft',
   calculator: 'lcd', clockradio: 'amber', dualscreen: 'lcd', watch: 'mono', camcorder: 'gloss',
-  bloomcam: 'paper'
+  bloomcam: 'paper', tablet: 'paper', foldphone: 'tft'
 };
 const MODEL_ORDER = Object.keys(MODEL_FACE);
 
@@ -139,8 +139,6 @@ function readProjects() {
 const PROJECTS = readProjects();
 function mod(n, m) { return ((n % m) + m) % m; }
 
-// Neighbours never repeat a project or a device: stepping one cell moves the
-// project by 5 or 3 places and the device by 3 or 2.
 function specFor(c, r) {
   const home = HOME[c + ',' + r];
   if (opened.has(c + ',' + r)) return giftSpec(opened.get(c + ',' + r), c, r);
@@ -148,7 +146,10 @@ function specFor(c, r) {
   // Archer turns up now and then, like in the flat field.
   if (mod(c + r * 3, 13) === 0) return { file: model('radio'), face: 'fish', name: 'Archer', toy: 'archer', cell: [c, r] };
   if (presentAt(c, r)) return { file: model('present'), toy: 'present', cell: [c, r] };
-  const p = PROJECTS[mod(c * 5 + r * 3, PROJECTS.length)];
+  // On a narrow screen the holiday guest takes the first project's
+  // place. Keep that project in view just above the Polaroid.
+  const displaced = NARROW && SEASON && c === -1 && r === -1;
+  const p = displaced ? PROJECTS[0] : window.projectAt(PROJECTS, c, r);
   const name = deviceFor(p.name);
   return { file: model(name), cell: [c, r], face: MODEL_FACE[name], name: p.name, desc: p.desc, icon: p.icon, href: p.href, external: p.external, kind: p.kind };
 }
@@ -479,7 +480,12 @@ function prepare(f, gltf) {
 // Each model is fetched once, the first time something needs it.
 const fetching = new Map();
 function sourceFor(f) {
-  if (!fetching.has(f)) fetching.set(f, loader.loadAsync(f).then(function (g) { prepare(f, g); }));
+  if (!fetching.has(f)) {
+    // Share one retry across all cells using this file. Never loop on a
+    // missing asset when the same cell comes back into view.
+    const request = loader.loadAsync(f).catch(function () { return loader.loadAsync(f); });
+    fetching.set(f, request.then(function (g) { prepare(f, g); }));
+  }
   return fetching.get(f);
 }
 
@@ -857,7 +863,7 @@ function flyTo(x, z) {
   const from = target.clone();
   const to = new THREE.Vector3(x, target.y, z);
   const dist = from.distanceTo(to) / SPAN;
-  if (dist < 0.05) return;
+  if (dist < 0.05) { flight = null; return; }
   if (dist > 10) from.lerp(to, 1 - 10 / dist);
   flight = { from, to, start: performance.now(), dur: REDUCED ? 1 : 420 + Math.min(dist, 10) * 70 };
 }
@@ -883,8 +889,7 @@ if (homeBtn) homeBtn.addEventListener('click', flyHome);
 // ------------------------------------------------------------- the keyboard
 // Tab walks the list of projects (and the three toys). The room flies to
 // each one and shows its card, so focus is always something you can see.
-let kbWant = null;       // a test for the device focus is on
-const projectList = document.getElementById('projects');
+let kbWant = null; // cell key, even while its model is loading
 
 function nearestCell(test) {
   const c0 = Math.round(target.x / SPAN), r0 = Math.round(target.z / SPAN);
@@ -898,23 +903,18 @@ function nearestCell(test) {
 }
 
 function focusOn(test) {
-  kbWant = test;
   lastPointer = 'keyboard';
   hovered = null;
   pinned = null;
   const cell = nearestCell(test);
+  kbWant = cell && cell.c + ',' + cell.r;
   if (cell) flyTo(cell.c * SPAN, cell.r * SPAN);
 }
 
 function updateKeyboard() {
-  if (!kbWant || (pinned && kbWant(pinned.spec))) return;
-  let best = null;
-  devices.forEach(function (d) {
-    if (!kbWant(d.spec)) return;
-    const far = Math.hypot(d.group.position.x - target.x, d.group.position.z - target.z);
-    if (!best || far < best.far) best = { d, far };
-  });
-  if (best && !flight) pinned = best.d;
+  if (!kbWant || flight || pinned) return;
+  const device = live.get(kbWant);
+  if (device && device !== 'pending') pinned = device;
 }
 
 document.addEventListener('focusin', function (e) {
@@ -981,6 +981,7 @@ const INTRO = {
 function actionFor(spec) {
   if (spec.kind === 'iOS app' && /apps\.apple\.com/.test(spec.href)) return 'Get it on the App Store';
   if (spec.kind === 'iOS app') return 'See the app';
+  if (spec.kind === 'Web game') return 'Play the game';
   if (/saberzou\.com/.test(spec.href)) return 'See the photos';
   if (/os\.html/.test(spec.href)) return 'Open the desktop';
   return 'Open the site';
@@ -1027,6 +1028,8 @@ function nearCard() {
   const y0 = Math.min(r.top, devRect.y0) - pad, y1 = Math.max(r.bottom, devRect.y1) + pad;
   return pointerX > x0 && pointerX < x1 && pointerY > y0 && pointerY < y1;
 }
+const hud = document.querySelector('.hud');
+const catalogDialog = document.getElementById('index');
 const peekGo = peekEl ? peekEl.querySelector('.peek-go') : null;
 const peekPlayer = peekEl ? peekEl.querySelector('.peek-player') : null;
 const ppBtn = peekPlayer ? peekPlayer.querySelector('.pp-btn') : null;
@@ -1036,6 +1039,12 @@ const peekLinks = peekEl ? peekEl.querySelector('.peek-links') : null;
 
 function updatePeek() {
   if (!peekEl) return;
+  if (catalogDialog.open) {
+    pinned = hovered = held = null;
+    onCard = false;
+    hidePeek();
+    return;
+  }
   const nowMs = performance.now();
   let d = pinned;
   if (!d && lastPointer === 'mouse' && !(drag && drag.moved)) {
@@ -1148,7 +1157,10 @@ function updatePeek() {
     { side: 'right', x: x1 + gap, y: cy - h / 2, ok: x1 + gap + w <= vw - m },
     { side: 'left', x: x0 - gap - w, y: cy - h / 2, ok: x0 - gap - w >= m }
   ];
-  const pick1 = options.find(function (o) { return o.ok; }) || options[0];
+  const controls = hud.getBoundingClientRect();
+  const pick1 = options.find(function (o) {
+    return o.ok && (o.y >= controls.bottom + m || o.x + w < controls.left - m);
+  }) || options.find(function (o) { return o.ok; }) || options[0];
   const x = THREE.MathUtils.clamp(pick1.x, m, Math.max(m, vw - w - m));
   const y = THREE.MathUtils.clamp(pick1.y, m, Math.max(m, vh - h - m));
   // A card that's just appearing starts in place; it doesn't fly in from
@@ -1972,4 +1984,7 @@ loadModels().then(function () {
     camera.updateProjectionMatrix();
   }
   animate();
+}, function () {
+  // The flat field needs no models and retains the entire catalog.
+  window.location.replace('field.html');
 });

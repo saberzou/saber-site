@@ -1,6 +1,8 @@
 /* Which device each project lives on, in the 3D room and the flat view
    alike. A project missing here still gets a steady device of its own. */
 window.PROJECT_DEVICE = {
+  'Capop': 'tablet',
+  'Duckling Drive': 'foldphone',
   'Movy': 'phone',
   'BingBang': 'pet',
   'Bloomprint': 'bloomcam',
@@ -28,6 +30,13 @@ window.PROJECT_DEVICE = {
   'Artuzzle': 'clockradio',
   'Pixel Dailies': 'calculator',
   'Photography': 'musicplayer'
+};
+
+// Put the first two projects on either side of the Polaroid at (-1,0)
+// and (0,-1). Both views wrap in the same order, including negative cells.
+window.projectAt = function (projects, c, r) {
+  var index = 5 * (c + 1) + 4 * r;
+  return projects[((index % projects.length) + projects.length) % projects.length];
 };
 
 /* Roughly how big each thing is in real life, in centimetres, along its

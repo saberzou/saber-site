@@ -6,6 +6,32 @@
   'use strict';
   var DEVICES = [
   {
+    "id": "tablet",
+    "face": "paper",
+    "width": 43.88,
+    "screen": {
+      "x": 20.3,
+      "y": 18.5,
+      "w": 164.2,
+      "h": 115.3,
+      "r": 6.9
+    },
+    "svg": "<svg viewBox=\"0 0 234 173\" aria-hidden=\"true\"><image href=\"assets/flat/tablet.webp\" width=\"234\" height=\"173\"/></svg>"
+  },
+  {
+    "id": "foldphone",
+    "face": "tft",
+    "width": 26.25,
+    "screen": {
+      "x": 14.7,
+      "y": 16.8,
+      "w": 110.7,
+      "h": 134.7,
+      "r": 6.6
+    },
+    "svg": "<svg viewBox=\"0 0 140 179\" aria-hidden=\"true\"><image href=\"assets/flat/foldphone.webp\" width=\"140\" height=\"179\"/></svg>"
+  },
+  {
     "id": "bloomcam",
     "face": "paper",
     "width": 34.13,

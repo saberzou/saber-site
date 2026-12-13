@@ -1,6 +1,6 @@
 # saber-site
 
-Saber Zou's personal site: a static HTML site with project pages for Bingbang, Bloomprint, capop, Daypond and Finwords, SaberOS (`os.html`) and a few experiments.
+Saber Zou's personal site: a static HTML site with a 3D room, a flat field, project pages, Duckling Drive and SaberOS (`os.html`).
 
 ## How it's published
 
@@ -9,10 +9,16 @@ Saber Zou's personal site: a static HTML site with project pages for Bingbang, B
 
 ## Working on it
 
-There is no build step. Open `index.html` in a browser, or serve the folder:
+There is no build step. Serve the folder over HTTP so the room can load its modules and models.
 
 ```sh
 python3 -m http.server
 ```
 
 `scripts/` holds the page builders and checks for Daypond and Finwords, the stock fetcher and the pixel icon generators.
+
+## Adding a project
+
+Edit the `#projects` list in `index.html`. The first two entries appear near the Polaroid. Use a small local icon and set `data-kind="iOS app"` for app landing pages or `data-kind="Web game"` for games. Choose a device in `assets/project-devices.js` and check its screen in both views. The flat renders come from `assets/3d/scripts/render-flat.html`.
+
+Run `node scripts/sync-projects.mjs` to update the static list in `field.html`. Run `node scripts/sync-projects.mjs --check` to verify the lists agree and local paths exist.

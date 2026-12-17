@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-17T21:17:24.729Z",
+  "updatedAt": "2026-12-17T21:32:45.311Z",
   "quotes": {
     "AAPL": {
       "symbol": "AAPL",
-      "price": 329.73,
+      "price": 328.73,
       "previousClose": 341.43,
-      "changePct": -3.43,
+      "changePct": -3.72,
       "currency": "USD",
       "source": "yahoo"
     },

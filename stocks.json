@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:12:03.193Z",
+  "updatedAt": "2026-12-17T15:17:10.090Z",
   "quotes": {
     "AAPL": {
       "symbol": "AAPL",
@@ -11,9 +11,9 @@
     },
     "MSFT": {
       "symbol": "MSFT",
-      "price": 435.02,
+      "price": 436.19,
       "previousClose": 441.6,
-      "changePct": -1.49,
+      "changePct": -1.22,
       "currency": "USD",
       "source": "yahoo"
     },
